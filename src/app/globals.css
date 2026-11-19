@@ -633,11 +633,7 @@ select.campo {
 .marquee-grande {
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
-/* fonte variável tem contornos sobrepostos (ç, ~, R): o traço sozinho mostraria as
-   linhas internas. Traço mais grosso + miolo pintado na cor do fundo por cima
-   (paint-order) esconde as sobreposições e deixa só o contorno externo. */
+/* palavras alternadas em azul (o contorno vazado em fonte fina virava linha dupla) */
 .marquee-grande .vazada {
-  color: #fff;
-  -webkit-text-stroke: 3px var(--color-tinta);
-  paint-order: stroke fill;
+  color: var(--color-azul);
 }
