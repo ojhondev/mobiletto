@@ -624,8 +624,8 @@ select.campo {
 /* prancheta do desenho do designer: papel quadriculado discreto */
 .grid-desenho {
   background-image:
-    linear-gradient(rgba(29, 52, 75, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 52, 75, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.055) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

@@ -102,8 +102,8 @@ export default async function SobreNos() {
           </div>
           {/* no mobile a prancha vem logo após o nome, para o desenho acontecer à vista */}
           <div className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-            <div data-prancha className="grid-desenho relative rounded-[8px] bg-marfim-suave p-4 text-tinta sm:p-6 md:p-10">
-              <p className="mb-2 text-[12px] text-pedra sm:mb-4 sm:text-[13px]">Do traço ao projeto · Poltrona · Linha Mobiletto</p>
+            <div data-prancha className="grid-desenho relative rounded-[8px] border border-linha bg-white p-4 text-[#111] sm:p-6 md:p-10">
+              <p className="mb-2 text-[12px] text-pedra sm:mb-4 sm:text-[13px]">Do traço ao projeto · Croqui de layout corporativo</p>
               <DesenhoMovel assinatura={des.assinatura} />
             </div>
           </div>

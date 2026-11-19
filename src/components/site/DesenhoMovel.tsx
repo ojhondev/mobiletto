@@ -1,46 +1,31 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cenaIso } from "./desenho-iso";
 
 /**
- * Prancha de desenho técnico: vista lateral de uma poltrona traçada conforme a
- * página rola (traço a traço, com a ponta do lápis seguindo a linha). No fim
- * entram cotas e especificações, e a assinatura do designer é escrita à mão.
+ * Croqui isométrico a nanquim (preto e branco) desenhado conforme a página rola:
+ * móvel a móvel, de trás para a frente, com a ponta da caneta seguindo o traço.
+ * No fim entra o pontilhado do tapete e a assinatura do designer é escrita à mão.
  *
  * Progresso: no desktop a prancha fica fixa (sticky) e acompanha a rolagem da
  * <section> inteira; no mobile ela rola junto com o texto, então o progresso
  * acompanha a própria prancha atravessando a tela.
  */
 
-// vista lateral, na ordem em que o lápis passa (chão → concha → estofado → braço → pés)
-const TRACOS = [
-  "M90 410 L 560 410",
-  "M150 262 C 210 276 300 282 352 274 C 392 266 410 214 424 160 C 432 128 438 104 444 90",
-  "M444 90 C 440 84 433 86 430 92",
-  "M430 92 C 424 104 418 126 410 156 C 396 206 378 255 344 262 C 298 270 214 264 156 251",
-  "M156 251 C 150 251 146 256 150 262",
-  "M168 250 C 168 230 186 226 220 228 C 270 231 320 236 342 244",
-  "M344 256 C 346 244 349 234 352 224",
-  "M360 198 C 372 160 384 126 396 104 C 402 94 412 92 418 100",
-  "M408 202 C 340 206 260 208 206 204 C 194 203 190 214 200 218 C 250 220 340 218 404 214",
-  "M214 218 L 206 254",
-  "M190 270 L 170 410",
-  "M206 272 L 179 410",
-  "M324 278 L 361 410",
-  "M341 276 L 370 410",
-  "M190 326 L 346 326",
-  "M188 336 L 348 336",
-];
+const { objetos, pontos } = cenaIso();
 
-// assinatura "Bosco" em traço contínuo + sublinhado
+// rubrica do designer (reprodução do traço do croqui original)
 const ASSINATURA = [
-  "M24 92 C 30 70 38 40 48 12 C 78 4 96 18 82 38 C 74 48 60 50 52 48 C 84 46 100 62 88 80 C 78 94 50 96 34 86 C 56 90 74 80 84 72 C 86 58 100 50 108 54 C 116 60 112 78 100 80 C 90 82 88 70 94 62 C 100 56 110 56 118 56 C 122 54 126 52 128 50 C 136 62 142 70 136 78 C 132 84 122 82 120 78 C 128 82 140 78 146 72 C 152 62 160 54 166 56 C 170 58 168 62 166 62 C 158 52 146 62 148 72 C 150 82 162 82 172 74 C 176 60 190 52 198 58 C 206 66 198 82 188 80 C 178 78 180 64 190 60 C 210 56 240 50 270 38",
-  "M30 104 C 110 98 210 96 290 88",
+  "M0 40 C 10 38 18 30 22 22 C 25 16 20 14 18 20 C 15 30 16 42 20 44 C 26 46 30 34 34 30 C 37 27 38 34 36 38 C 40 32 46 26 50 30 C 52 34 48 40 52 38 C 58 34 62 28 66 30 C 68 34 64 40 70 38 C 80 34 96 36 110 34",
+  "M4 32 C 30 30 70 28 112 24",
+  "M92 8 C 100 6 110 4 118 4 C 112 14 104 28 98 42 C 90 60 70 70 46 68 C 26 66 22 54 34 50",
 ];
 
-/** fatia do progresso usada por cada fase */
-const FIM_DESENHO = 0.72;
+const LARGURA_VB = 910;
+const FIM_DESENHO = 0.74;
 const INICIO_ASSINATURA = 0.8;
+const ESPESSURA_PX = 1.25; // espessura do nanquim na tela, em qualquer tamanho
 
 export function DesenhoMovel({ assinatura = true }: { assinatura?: boolean }) {
   const svg = useRef<SVGSVGElement>(null);
@@ -48,35 +33,23 @@ export function DesenhoMovel({ assinatura = true }: { assinatura?: boolean }) {
   useEffect(() => {
     const el = svg.current;
     if (!el) return;
-    const tracos = Array.from(el.querySelectorAll<SVGPathElement>("path.traco"));
+    const grupos = Array.from(el.querySelectorAll<SVGGElement>("g.objeto"));
+    const tracos = grupos.map((g) => Array.from(g.querySelectorAll<SVGPathElement>("path.traco")));
+    const fundos = grupos.map((g) => g.querySelector<SVGGElement>("g.fundo"));
     const assin = Array.from(el.querySelectorAll<SVGPathElement>("path.assin"));
-    const lapis = el.querySelector<SVGCircleElement>("circle.lapis");
-    const guias = el.querySelector<SVGGElement>("g.guias");
-    const cotas = el.querySelector<SVGGElement>("g.cotas");
+    const caneta = el.querySelector<SVGCircleElement>("circle.caneta");
+    const tapete = el.querySelector<SVGGElement>("g.tapete");
 
-    const preparar = (ps: SVGPathElement[]) => {
-      const comps = ps.map((p) => p.getTotalLength());
-      ps.forEach((p, i) => {
-        p.style.strokeDasharray = `${comps[i]}`;
-        p.style.strokeDashoffset = `${comps[i]}`;
-      });
-      return { comps, total: comps.reduce((a, b) => a + b, 0) };
+    const comp = (p: SVGPathElement) => {
+      const c = p.getTotalLength();
+      p.style.strokeDasharray = `${c}`;
+      p.style.strokeDashoffset = `${c}`;
+      return c;
     };
-    const t = preparar(tracos);
-    const a = preparar(assin);
-
-    /** revela `fracao` (0–1) do conjunto em sequência; devolve a ponta atual */
-    const revelar = (ps: SVGPathElement[], m: { comps: number[]; total: number }, fracao: number) => {
-      let restante = fracao * m.total;
-      let ponta: DOMPoint | null = null;
-      ps.forEach((p, i) => {
-        const feito = Math.min(m.comps[i], Math.max(0, restante));
-        p.style.strokeDashoffset = `${m.comps[i] - feito}`;
-        if (feito > 0 && feito < m.comps[i]) ponta = p.getPointAtLength(feito);
-        restante -= m.comps[i];
-      });
-      return ponta as DOMPoint | null;
-    };
+    const compsObj = tracos.map((ps) => ps.map(comp));
+    const total = compsObj.flat().reduce((a, b) => a + b, 0);
+    const compsAssin = assin.map(comp);
+    const totalAssin = compsAssin.reduce((a, b) => a + b, 0);
 
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -100,17 +73,35 @@ export function DesenhoMovel({ assinatura = true }: { assinatura?: boolean }) {
 
     const desenhar = () => {
       raf = 0;
+      el.style.setProperty("--traco", String((ESPESSURA_PX * LARGURA_VB) / Math.max(1, el.clientWidth)));
       const p = Math.min(1, Math.max(0, calcular()));
-      const pontaDesenho = revelar(tracos, t, Math.min(1, p / FIM_DESENHO));
-      const pa = Math.min(1, Math.max(0, (p - INICIO_ASSINATURA) / (1 - INICIO_ASSINATURA)));
-      revelar(assin, a, pa);
-      if (guias) guias.style.opacity = p > 0.02 ? "1" : "0";
-      if (cotas) cotas.style.opacity = p >= FIM_DESENHO ? "1" : "0";
-      if (lapis) {
-        lapis.style.opacity = pontaDesenho ? "1" : "0";
-        if (pontaDesenho) {
-          lapis.setAttribute("cx", String(pontaDesenho.x));
-          lapis.setAttribute("cy", String(pontaDesenho.y));
+      let restante = Math.min(1, p / FIM_DESENHO) * total;
+      let ponta: DOMPoint | null = null;
+      tracos.forEach((ps, o) => {
+        // o fundo do móvel (que cobre o que está atrás) entra quando a caneta chega nele
+        const fundo = fundos[o];
+        if (fundo) fundo.style.opacity = restante > 0 ? "1" : "0";
+        ps.forEach((path, i) => {
+          const c = compsObj[o][i];
+          const feito = Math.min(c, Math.max(0, restante));
+          path.style.strokeDashoffset = `${c - feito}`;
+          if (feito > 0 && feito < c) ponta = path.getPointAtLength(feito);
+          restante -= c;
+        });
+      });
+      let resto = Math.min(1, Math.max(0, (p - INICIO_ASSINATURA) / (1 - INICIO_ASSINATURA))) * totalAssin;
+      assin.forEach((path, i) => {
+        const feito = Math.min(compsAssin[i], Math.max(0, resto));
+        path.style.strokeDashoffset = `${compsAssin[i] - feito}`;
+        resto -= compsAssin[i];
+      });
+      if (tapete) tapete.style.opacity = p >= FIM_DESENHO ? "1" : "0";
+      if (caneta) {
+        const pt = ponta as DOMPoint | null;
+        caneta.style.opacity = pt ? "1" : "0";
+        if (pt) {
+          caneta.setAttribute("cx", String(pt.x));
+          caneta.setAttribute("cy", String(pt.y));
         }
       }
     };
@@ -130,61 +121,40 @@ export function DesenhoMovel({ assinatura = true }: { assinatura?: boolean }) {
   return (
     <svg
       ref={svg}
-      viewBox={assinatura ? "60 40 545 520" : "60 40 545 440"}
-      className="h-auto w-full"
+      viewBox={`-428 -368 ${LARGURA_VB} 722`}
+      className="h-auto w-full text-[#111]"
       role="img"
-      aria-label="Desenho técnico de uma poltrona, vista lateral, com cotas e a assinatura do designer"
+      aria-label="Croqui a nanquim de uma estação de trabalho, com cadeiras, armário e luminária, assinado pelo designer"
     >
-      <g stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {/* linhas de construção */}
-        <g className="guias" style={{ opacity: 0, transition: "opacity 0.8s ease" }}>
-          <g strokeWidth="0.8" strokeDasharray="2 5" opacity="0.35">
-            <path d="M352 274 L 456 50" />
-            <path d="M110 262 L 400 262" />
-            <path d="M392 262 A 40 40 0 0 0 368 236" />
+      <g stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ strokeWidth: "var(--traco, 3)" }}>
+        {objetos.map((o, i) => (
+          <g key={i} className="objeto">
+            {o.preenchimentos.length > 0 && (
+              <g className="fundo" fill="#fff" stroke="none" style={{ opacity: 0 }}>
+                {o.preenchimentos.map((d, j) => (
+                  <path key={j} d={d} />
+                ))}
+              </g>
+            )}
+            {o.tracos.map((d, j) => (
+              <path key={j} d={d} className="traco" />
+            ))}
           </g>
-        </g>
-
-        <g strokeWidth="1.6">
-          {TRACOS.map((d, i) => (
-            <path key={i} d={d} className="traco" />
+        ))}
+        <g className="tapete" fill="currentColor" stroke="none" style={{ opacity: 0, transition: "opacity 0.8s ease" }}>
+          {pontos.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r="2" />
           ))}
         </g>
-
-        {/* cotas (mm) e especificações */}
-        <g className="cotas" style={{ opacity: 0, transition: "opacity 0.7s ease" }}>
-          <g strokeWidth="0.9">
-            <path d="M500 90 L 500 410 M494 90 L 506 90 M494 410 L 506 410" />
-            <path d="M120 262 L 120 410 M114 262 L 126 262 M114 410 L 126 410" />
-            <path d="M150 444 L 444 444 M150 438 L 150 450 M444 438 L 444 450" />
-            <path d="M412 124 L 386 100 L 246 100" />
-            <path d="M366 380 L 470 380" />
-            <path d="M240 230 L 240 154 L 150 154" />
-          </g>
-          <g fill="currentColor" stroke="none" fontSize="13" letterSpacing="0.03em" className="font-[family-name:var(--font-plex)]">
-            <text x="514" y="254">820</text>
-            <text x="104" y="340" transform="rotate(-90 104 340)" textAnchor="middle">
-              420
-            </text>
-            <text x="297" y="462" textAnchor="middle">
-              780
-            </text>
-            <text x="404" y="252">105°</text>
-            <text x="246" y="92">MULTILAMINADO CURVO</text>
-            <text x="378" y="372">FREIJÓ MACIÇO</text>
-            <text x="150" y="146">ESPUMA D33 · LINHO</text>
-          </g>
-        </g>
-
         {assinatura && (
-          <g transform="translate(320 450) scale(0.9)" stroke="#1d344b" strokeWidth="2.2">
+          <g transform="translate(318 256) scale(1.25)">
             {ASSINATURA.map((d, i) => (
               <path key={i} d={d} className="assin" />
             ))}
           </g>
         )}
       </g>
-      <circle className="lapis" r="4" fill="#1d344b" style={{ opacity: 0, transition: "opacity 0.2s" }} />
+      <circle className="caneta" r="5" fill="currentColor" style={{ opacity: 0, transition: "opacity 0.2s" }} />
     </svg>
   );
 }
