@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Botao } from "@/components/site/Botao";
 import { AberturaPagina, ChamadaDupla, FaixaFoto, Rotulo, TituloSecao } from "@/components/site/Blocos";
-import { getSecoes, segmentosPublicados } from "@/lib/cms/dados";
+import { DesenhoMovel } from "@/components/site/DesenhoMovel";
+import { getSecoes, paragrafos, segmentosPublicados } from "@/lib/cms/dados";
 
 export const metadata: Metadata = {
   title: "Sobre nós",
@@ -41,12 +42,13 @@ function Modulos() {
 
 export default async function SobreNos() {
   const [s, segs] = await Promise.all([
-    getSecoes("sobre.abertura", "sobre.manifesto", "sobre.valores", "sobre.processo", "sobre.fabrica", "sobre.segmentos", "sobre.faixaFinal"),
+    getSecoes("sobre.abertura", "sobre.manifesto", "sobre.valores", "sobre.designer", "sobre.processo", "sobre.fabrica", "sobre.segmentos", "sobre.faixaFinal"),
     segmentosPublicados(),
   ]);
   const ab = s["sobre.abertura"];
   const man = s["sobre.manifesto"];
   const val = s["sobre.valores"];
+  const des = s["sobre.designer"];
   const proc = s["sobre.processo"];
   const fab = s["sobre.fabrica"];
   const fim = s["sobre.faixaFinal"];
@@ -88,6 +90,36 @@ export default async function SobreNos() {
             </Botao>
           </li>
         </ol>
+      </section>
+
+      {/* designer de móveis: texto + poltrona desenhada à mão conforme a rolagem */}
+      <section id="designer" className="scroll-mt-24 border-t border-linha">
+        <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+          <div className="reveal">
+            <Rotulo>{des.rotulo}</Rotulo>
+            <h2 className="mt-5 text-display">{des.nome}</h2>
+            <p className="mt-2 text-[20px] text-pedra">{des.cargo}</p>
+            <div className="mt-8 grid max-w-[36rem] gap-4 text-lead text-pedra">
+              {paragrafos(des.texto).map((t, i) => (
+                <p key={i}>{t}</p>
+              ))}
+            </div>
+            {des.citacao && (
+              <blockquote className="mt-10 max-w-[30ch] border-l-2 border-azul pl-5 text-[24px] leading-snug text-tinta">“{des.citacao}”</blockquote>
+            )}
+            {des.foto && (
+              <div className="foto mt-12 aspect-[4/5] max-w-[420px]">
+                <Image src={des.foto} alt={`${des.nome}, ${des.cargo}`} fill sizes="420px" className="object-cover" />
+              </div>
+            )}
+          </div>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="grid-desenho relative rounded-[8px] bg-marfim-suave p-6 text-tinta md:p-10">
+              <p className="mb-4 text-[13px] text-pedra">Do traço ao projeto · Poltrona · Linha Mobiletto</p>
+              <DesenhoMovel />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="processo" className="scroll-mt-24 bg-marfim-suave">

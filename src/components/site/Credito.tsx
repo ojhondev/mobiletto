@@ -24,13 +24,13 @@ export function Credito() {
           width={192}
           height={192}
           sizes="32px"
-          className="credito-foto size-8 rounded-full object-cover opacity-70 ring-2 ring-linha grayscale transition-all duration-500 group-hover:opacity-100 group-hover:ring-[#3ddc84] group-hover:grayscale-0"
+          className="credito-foto size-8 rounded-full object-cover opacity-70 ring-2 ring-white/30 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:ring-[#3ddc84] group-hover:grayscale-0"
         />
-        <span className="credito-ponto absolute -right-0.5 -bottom-0.5 size-2.5 scale-0 rounded-full bg-[#3ddc84] ring-2 ring-white transition-transform duration-300 group-hover:scale-100" />
+        <span className="credito-ponto absolute -right-0.5 -bottom-0.5 size-2.5 scale-0 rounded-full bg-[#3ddc84] ring-2 ring-azul transition-transform duration-300 group-hover:scale-100" />
       </span>
       <span className="credito-troca" aria-hidden>
-        <span className="credito-texto text-pedra">
-          Desenvolvido por <strong className="font-bold text-tinta">@devjhon</strong>
+        <span className="credito-texto text-marfim/70">
+          Desenvolvido por <strong className="font-bold text-white">@devjhon</strong>
         </span>
         <span className="credito-cta credito-selo bg-[#0E1014] px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] whitespace-nowrap text-[#7cf5a8] uppercase">
           Crie seu site ou aplicativo agora, fale comigo

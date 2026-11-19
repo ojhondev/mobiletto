@@ -70,3 +70,24 @@ export function Contador({ valor, className }: { valor: string; className?: stri
     </span>
   );
 }
+
+/** Faixa de logos de clientes em loop (direita → esquerda): cinza, ganha cor no hover. */
+export function MarqueeLogos({ logos }: { logos: string[] }) {
+  const base = logos.length ? Array.from({ length: Math.max(1, Math.ceil(10 / logos.length)) }, () => logos).flat() : [];
+  return (
+    <div className="marquee marquee-logos">
+      <div className="marquee-trilho" style={{ "--duracao": `${Math.max(30, base.length * 4.5)}s` } as React.CSSProperties}>
+        {[0, 1].map((copia) => (
+          <ul key={copia} className="flex shrink-0 items-center" aria-hidden={copia === 1}>
+            {base.map((src, i) => (
+              <li key={`${copia}-${i}`} className="px-6 md:px-9">
+                {/* eslint-disable-next-line @next/next/no-img-element -- logos de qualquer origem/tamanho (enviados pelo painel) */}
+                <img src={src} alt={copia === 0 ? "Logo de cliente" : ""} loading="lazy" className="logo-cliente h-12 w-auto max-w-[170px] object-contain md:h-14" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}

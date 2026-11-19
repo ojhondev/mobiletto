@@ -567,3 +567,64 @@ select.campo {
     animation: none !important;
   }
 }
+
+/* logos de clientes: cinza discreto, cor original no hover */
+.logo-cliente {
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.55;
+  mix-blend-mode: multiply; /* some com o fundo branco das imagens */
+  transition:
+    filter 0.4s ease,
+    opacity 0.4s ease;
+}
+.logo-cliente:hover {
+  filter: none;
+  opacity: 1;
+}
+/* logos andam da direita para a esquerda (a faixa de segmentos vai no sentido oposto) */
+.marquee-logos .marquee-trilho {
+  animation-name: marquee-esquerda;
+}
+@keyframes marquee-esquerda {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* botão flutuante de WhatsApp */
+.zap {
+  animation: sobe 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.zap-cartao {
+  animation: pop 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-origin: bottom right;
+}
+/* setinha do balão apontando para o botão */
+.zap-balao::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zap,
+  .zap-cartao {
+    animation: none;
+  }
+}
+
+/* prancheta do desenho do designer: papel quadriculado discreto */
+.grid-desenho {
+  background-image:
+    linear-gradient(rgba(29, 52, 75, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 52, 75, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

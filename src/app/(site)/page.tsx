@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Botao } from "@/components/site/Botao";
 import { ChamadaDupla, FaixaFoto, Faq, TituloSecao } from "@/components/site/Blocos";
 import { Galeria } from "@/components/site/Galeria";
-import { Contador, Marquee } from "@/components/site/Movimento";
+import { Contador, Marquee, MarqueeLogos } from "@/components/site/Movimento";
 import { getSecoes } from "@/lib/cms/dados";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
@@ -11,6 +11,7 @@ const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 export default async function Home() {
   const s = await getSecoes(
     "home.hero",
+    "home.clientes",
     "home.faixa",
     "home.diferenciais",
     "home.servico",
@@ -69,15 +70,27 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* --------------------------------- faixa de segmentos em loop (cartão) */}
+      {/* ------------------------------ clientes em loop (cartão sobre o hero) */}
       <section className="shell relative z-10 -mt-[88px]">
         <div className="reveal bg-white py-9">
-          <p className="px-6 text-center text-[19px] md:text-[21px]">{s["home.faixa"].titulo}</p>
-          <div className="mt-7">
-            <Marquee itens={s["home.faixa"].itens} />
-          </div>
+          <p className="px-6 text-center text-[19px] md:text-[21px]">{s["home.clientes"].titulo}</p>
+          {s["home.clientes"].logos.length > 0 && (
+            <div className="mt-7">
+              <MarqueeLogos logos={s["home.clientes"].logos} />
+            </div>
+          )}
         </div>
       </section>
+
+      {/* ----------------------------------------- segmentos em loop (faixa) */}
+      {s["home.faixa"].itens.length > 0 && (
+        <section className="reveal pt-14 md:pt-20">
+          <p className="shell text-center text-[15px] text-pedra">{s["home.faixa"].titulo}</p>
+          <div className="mt-5">
+            <Marquee itens={s["home.faixa"].itens} />
+          </div>
+        </section>
+      )}
 
       {/* ------------------------------------------------- por que a Mobiletto */}
       <section id="solucoes" className="shell scroll-mt-24 pt-24 pb-20 md:pt-32 md:pb-28">
