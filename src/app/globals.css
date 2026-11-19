@@ -637,3 +637,19 @@ select.campo {
 .marquee-grande .vazada {
   color: var(--color-azul);
 }
+
+/* tour guiado do painel */
+.tour-cartao {
+  animation: tour-entra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tour-entra {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-cartao {
+    animation: none;
+  }
+}

@@ -90,7 +90,7 @@ function BarraPublicar({ ultima, editor }: { ultima: string | null; editor: Reac
         <a href="/" target="_blank" rel="noopener noreferrer" className={cls("secundario", "ml-auto hidden h-9 sm:inline-flex")}>
           Ver site <ExternalLink className="size-4" />
         </a>
-        <button type="button" onClick={publicar} disabled={pendente} className={cls("primario", "h-9 max-sm:ml-auto")}>
+        <button type="button" data-tour="publicar" onClick={publicar} disabled={pendente} className={cls("primario", "h-9 max-sm:ml-auto")}>
           {pendente ? <Loader2 className="size-4 animate-spin" /> : <CloudUpload className="size-4" />}
           Salvar e publicar
         </button>
