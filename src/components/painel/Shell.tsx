@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
+import { Credito } from "@/components/site/Credito";
 import {
   Briefcase,
   ExternalLink,
@@ -174,6 +175,10 @@ export function Shell({
         <PublicacaoProvider ultima={ultimaPublicacao}>
           <div className="mx-auto w-full max-w-[1280px] px-4 py-7 md:px-8 md:py-10">{children}</div>
         </PublicacaoProvider>
+        <footer className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 border-t border-[#e7e5e0] px-4 pt-6 pb-24 text-[13px] md:px-8">
+          <span className="text-pedra">Painel Mobiletto · © {new Date().getFullYear()}</span>
+          <Credito tema="claro" />
+        </footer>
       </main>
       <Toaster position="bottom-right" richColors closeButton />
     </div>

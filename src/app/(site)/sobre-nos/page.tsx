@@ -94,12 +94,21 @@ export default async function SobreNos() {
 
       {/* designer de móveis: texto + poltrona desenhada à mão conforme a rolagem */}
       <section id="designer" className="scroll-mt-24 border-t border-linha">
-        <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
-          <div className="reveal">
+        <div className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-20 lg:gap-y-0">
+          <div className="reveal lg:col-start-1 lg:row-start-1">
             <Rotulo>{des.rotulo}</Rotulo>
             <h2 className="mt-5 text-display">{des.nome}</h2>
             <p className="mt-2 text-[20px] text-pedra">{des.cargo}</p>
-            <div className="mt-8 grid max-w-[36rem] gap-4 text-lead text-pedra">
+          </div>
+          {/* no mobile a prancha vem logo após o nome, para o desenho acontecer à vista */}
+          <div className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            <div data-prancha className="grid-desenho relative rounded-[8px] bg-marfim-suave p-4 text-tinta sm:p-6 md:p-10">
+              <p className="mb-2 text-[12px] text-pedra sm:mb-4 sm:text-[13px]">Do traço ao projeto · Poltrona · Linha Mobiletto</p>
+              <DesenhoMovel assinatura={des.assinatura} />
+            </div>
+          </div>
+          <div className="reveal lg:col-start-1 lg:row-start-2 lg:mt-8">
+            <div className="grid max-w-[36rem] gap-4 text-lead text-pedra">
               {paragrafos(des.texto).map((t, i) => (
                 <p key={i}>{t}</p>
               ))}
@@ -112,12 +121,6 @@ export default async function SobreNos() {
                 <Image src={des.foto} alt={`${des.nome}, ${des.cargo}`} fill sizes="420px" className="object-cover" />
               </div>
             )}
-          </div>
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="grid-desenho relative rounded-[8px] bg-marfim-suave p-6 text-tinta md:p-10">
-              <p className="mb-4 text-[13px] text-pedra">Do traço ao projeto · Poltrona · Linha Mobiletto</p>
-              <DesenhoMovel />
-            </div>
           </div>
         </div>
       </section>

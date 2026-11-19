@@ -12,7 +12,7 @@ export const contato = {
   endereco: "Endereço da fábrica e showroom", // confirmar
   cidade: "Cidade — UF", // confirmar
   horario: "Segunda a sexta, 8h às 18h",
-  instagram: "https://instagram.com/", // confirmar
+  instagram: "https://www.instagram.com/mobiletto.oficial",
   linkedin: "https://linkedin.com/", // confirmar
 };
 
