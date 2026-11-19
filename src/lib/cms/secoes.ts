@@ -98,7 +98,7 @@ export const SECOES = {
       whatsapp: "5531986951132",
       whatsappLabel: "(31) 98695-1132",
       telefone: "(31) 3597-1426",
-      email: "contato@mobiletto.com.br",
+      email: "mobiletto@mobiletto.com.br",
       emailCarreiras: "carreiras@mobiletto.com.br",
       endereco: "Endereço da fábrica e showroom",
       cidade: "Cidade — UF",
