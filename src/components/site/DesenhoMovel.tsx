@@ -15,11 +15,10 @@ import { cenaIso } from "./desenho-iso";
 
 const { objetos, pontos } = cenaIso();
 
-// rubrica do designer (reprodução do traço do croqui original)
+// assinatura "Bosco" em cursiva rápida (traço contínuo + volta final) e sublinhado
 const ASSINATURA = [
-  "M0 40 C 10 38 18 30 22 22 C 25 16 20 14 18 20 C 15 30 16 42 20 44 C 26 46 30 34 34 30 C 37 27 38 34 36 38 C 40 32 46 26 50 30 C 52 34 48 40 52 38 C 58 34 62 28 66 30 C 68 34 64 40 70 38 C 80 34 96 36 110 34",
-  "M4 32 C 30 30 70 28 112 24",
-  "M92 8 C 100 6 110 4 118 4 C 112 14 104 28 98 42 C 90 60 70 70 46 68 C 26 66 22 54 34 50",
+  "M18 94 C 26 72 34 42 44 10 C 42 22 40 30 38 36 C 60 2 96 8 84 32 C 78 44 62 50 50 50 C 86 46 104 64 88 82 C 76 96 44 98 22 88 C 46 90 70 82 84 72 C 86 58 100 50 108 54 C 116 60 112 78 100 80 C 90 82 88 70 94 62 C 100 56 110 56 118 56 C 122 54 126 52 128 50 C 136 62 142 70 136 78 C 132 84 122 82 120 78 C 128 82 140 78 146 72 C 152 62 160 54 166 56 C 170 58 168 62 166 62 C 158 52 146 62 148 72 C 150 82 162 82 172 74 C 176 60 190 52 198 58 C 206 66 198 82 188 80 C 178 78 180 64 190 60 C 214 56 236 50 252 40 C 262 34 268 28 264 26 C 256 30 248 50 244 70 C 238 96 214 112 180 112 C 150 112 140 102 150 96",
+  "M14 104 C 90 96 190 94 296 84",
 ];
 
 const LARGURA_VB = 910;
@@ -147,7 +146,7 @@ export function DesenhoMovel({ assinatura = true }: { assinatura?: boolean }) {
           ))}
         </g>
         {assinatura && (
-          <g transform="translate(318 256) scale(1.25)">
+          <g transform="translate(294 250) scale(0.62) skewX(-10)">
             {ASSINATURA.map((d, i) => (
               <path key={i} d={d} className="assin" />
             ))}
