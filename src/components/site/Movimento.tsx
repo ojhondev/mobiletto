@@ -2,21 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Faixa em loop contínuo (esquerda → direita). Pausa ao passar o mouse. */
-export function Marquee({ itens }: { itens: string[] }) {
+/**
+ * Faixa em loop contínuo (esquerda → direita). Pausa ao passar o mouse.
+ * `grande`: tipografia de quebra de página, alternando palavras cheias e vazadas.
+ */
+export function Marquee({ itens, grande }: { itens: string[]; grande?: boolean }) {
   // repete a lista até cobrir telas largas; o trilho é duplicado para o loop não ter emenda
-  const base = itens.length ? Array.from({ length: Math.max(1, Math.ceil(12 / itens.length)) }, () => itens).flat() : [];
+  const base = itens.length ? Array.from({ length: Math.max(1, Math.ceil((grande ? 8 : 12) / itens.length)) }, () => itens).flat() : [];
+  const duracao = grande ? Math.max(40, base.length * 6) : Math.max(24, base.length * 4);
   return (
-    <div className="marquee" aria-label={itens.join(", ")}>
-      <div className="marquee-trilho" style={{ "--duracao": `${Math.max(24, base.length * 4)}s` } as React.CSSProperties} aria-hidden>
+    <div className={grande ? "marquee marquee-grande" : "marquee"} aria-label={itens.join(", ")}>
+      <div className="marquee-trilho" style={{ "--duracao": `${duracao}s` } as React.CSSProperties} aria-hidden>
         {[0, 1].map((copia) => (
           <ul key={copia} className="flex shrink-0 items-center">
-            {base.map((s, i) => (
-              <li key={`${copia}-${i}`} className="flex items-center text-[22px] font-bold tracking-[-0.04em] whitespace-nowrap text-tinta md:text-[26px]">
-                <span className="px-7 md:px-10">{s}</span>
-                <span className="size-1.5 rounded-full bg-azul/40" />
-              </li>
-            ))}
+            {base.map((s, i) =>
+              grande ? (
+                <li key={`${copia}-${i}`} className="flex items-center whitespace-nowrap">
+                  <span className={`palavra px-6 text-[clamp(3.25rem,9vw,8.5rem)] leading-[1.05] tracking-[-0.045em] md:px-10 ${i % 2 ? "vazada" : "text-tinta"}`}>{s}</span>
+                  <span className="size-3 rotate-45 bg-azul md:size-4" />
+                </li>
+              ) : (
+                <li key={`${copia}-${i}`} className="flex items-center text-[22px] font-bold tracking-[-0.04em] whitespace-nowrap text-tinta md:text-[26px]">
+                  <span className="px-7 md:px-10">{s}</span>
+                  <span className="size-1.5 rounded-full bg-azul/40" />
+                </li>
+              ),
+            )}
           </ul>
         ))}
       </div>

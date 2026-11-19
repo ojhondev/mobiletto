@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LogIn, Menu, X } from "lucide-react";
 import { botaoClasses } from "./Botao";
 import { cn } from "@/lib/utils";
 
@@ -184,8 +184,8 @@ export function Header({
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <Link href="/fale-conosco" className="hidden rounded-lg px-3 py-2 text-[15px] font-medium transition-opacity hover:opacity-70 md:block">
-              Fale conosco
+            <Link href="/painel" className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-[15px] font-medium transition-opacity hover:opacity-70 md:inline-flex">
+              <LogIn className="size-4" strokeWidth={1.8} /> Entrar
             </Link>
             <Link href="/fale-conosco?assunto=orcamento" className={botaoClasses("primario", "hidden h-10 min-h-10 px-5 sm:inline-flex")}>
               Solicitar orçamento
@@ -205,7 +205,7 @@ export function Header({
         {menu && (
           <div className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-white text-tinta lg:hidden" style={{ top: top + 72 }}>
             <nav className="shell flex flex-col py-6" aria-label="Menu">
-              {[{ href: "/", label: "Início" }, ...links, { href: "/fale-conosco", label: "Fale conosco" }].map((l, i) => (
+              {[{ href: "/", label: "Início" }, ...links, { href: "/painel", label: "Entrar" }].map((l, i) => (
                 <Link
                   key={l.href}
                   href={l.href}

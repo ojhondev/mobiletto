@@ -82,16 +82,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ----------------------------------------- segmentos em loop (faixa) */}
-      {s["home.faixa"].itens.length > 0 && (
-        <section className="reveal pt-14 md:pt-20">
-          <p className="shell text-center text-[15px] text-pedra">{s["home.faixa"].titulo}</p>
-          <div className="mt-5">
-            <Marquee itens={s["home.faixa"].itens} />
-          </div>
-        </section>
-      )}
-
       {/* ------------------------------------------------- por que a Mobiletto */}
       <section id="solucoes" className="shell scroll-mt-24 pt-24 pb-20 md:pt-32 md:pb-28">
         <TituloSecao titulo={dif.titulo} sub={dif.texto} />
@@ -163,6 +153,16 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* --------------------- segmentos em tipografia grande (quebra de página) */}
+      {s["home.faixa"].itens.length > 0 && (
+        <section className="reveal mt-20 border-y border-linha py-14 md:mt-28 md:py-20">
+          <p className="shell text-center text-[15px] text-pedra">{s["home.faixa"].titulo}</p>
+          <div className="mt-8 md:mt-10">
+            <Marquee itens={s["home.faixa"].itens} grande />
+          </div>
+        </section>
+      )}
 
       <ChamadaDupla
         titulo="Quer saber mais?"

@@ -78,9 +78,6 @@ export async function Footer() {
             <Link href="/politica-de-privacidade" className="transition-colors hover:text-white">
               Política de privacidade
             </Link>
-            <Link href="/painel" className="transition-colors hover:text-white">
-              Painel administrativo
-            </Link>
             <Credito />
           </div>
         </div>

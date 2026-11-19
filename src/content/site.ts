@@ -424,13 +424,8 @@ export const beneficios = [
   { titulo: "Ambiente sério", texto: "Prazos cumpridos, segurança no trabalho e respeito no dia a dia." },
 ];
 
-// confirmar: vagas de exemplo
-export const vagas = [
-  { id: "marceneiro", titulo: "Marceneiro(a)", area: "Produção", local: "Fábrica", regime: "CLT" },
-  { id: "montador", titulo: "Montador(a) de móveis", area: "Instalação", local: "Obras", regime: "CLT" },
-  { id: "projetista", titulo: "Projetista de interiores", area: "Projetos", local: "Escritório", regime: "CLT" },
-  { id: "comercial", titulo: "Consultor(a) comercial B2B", area: "Comercial", local: "Híbrido", regime: "CLT" },
-];
+// vagas de exemplo removidas a pedido do cliente (2026-11-19): as vagas reais são cadastradas pelo painel
+export const vagas: { id: string; titulo: string; area: string; local: string; regime: string }[] = [];
 
 /* ------------------------------------------------------------ navegação */
 
