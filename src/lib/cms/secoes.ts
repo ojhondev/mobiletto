@@ -135,7 +135,7 @@ export const SECOES = {
       titulo: "Mobiletto · Mobiliário corporativo sob medida",
       descricao:
         "Mobiliário corporativo para escritórios, empresas, recepções, hotéis e restaurantes na região Sudeste. Projeto 3D, fabricação, montagem e instalação — do simples ao sofisticado.",
-      imagem: "/brand/mobiletto-assinatura-azul.png",
+      imagem: "/brand/mobiletto-compartilhar.png",
     },
   }),
 
@@ -158,7 +158,7 @@ export const SECOES = {
       { tipo: "textarea", nome: "aviso", rotulo: "Aviso de privacidade (abaixo do botão)", linhas: 2 },
     ],
     padrao: {
-      ativo: true,
+      ativo: false,
       atraso: "4",
       diasParaReexibir: "3",
       rotulo: "Mobiliário corporativo sob medida",
