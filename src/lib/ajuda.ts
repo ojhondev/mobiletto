@@ -30,6 +30,7 @@ export const MODULOS: ModuloAjuda[] = [
       "Escolha a página, abra a seção e edite os campos: o que você vê no formulário é o que aparece no site.",
       "Listas (diferenciais, perguntas frequentes, logos) podem ganhar, perder e trocar itens de ordem.",
       "Em Contato ficam e-mail, telefones, WhatsApp, Instagram e o botão flutuante.",
+      "Em Geral → Catálogo interativo você troca o link do catálogo que abre pelo menu.",
     ],
   },
   {

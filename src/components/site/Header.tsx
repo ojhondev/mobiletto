@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, LogIn, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, LogIn, Menu, X } from "lucide-react";
 import { botaoClasses } from "./Botao";
 import { cn } from "@/lib/utils";
 
@@ -18,11 +18,14 @@ export function Header({
   aviso,
   segmentos,
   linhaEspecial,
+  catalogoInterativo,
 }: {
   aviso: { texto: string; link: string } | null;
   segmentos: SegmentoMenu[];
   /** nome da Linha Especial quando liberada no painel */
   linhaEspecial: string | null;
+  /** link externo do catálogo interativo (editável no painel) */
+  catalogoInterativo: { rotulo: string; link: string } | null;
 }) {
   const pathname = usePathname();
   const sobreHero = PAGINAS_COM_HERO.includes(pathname);
@@ -33,9 +36,10 @@ export function Header({
   const [menu, setMenu] = useState(false);
   const [solucoes, setSolucoes] = useState(false);
 
-  const links = [
+  const links: { href: string; label: string; externo?: boolean }[] = [
     { href: "/sobre-nos", label: "Sobre nós" },
     { href: "/catalogo", label: "Catálogo" },
+    ...(catalogoInterativo ? [{ href: catalogoInterativo.link, label: catalogoInterativo.rotulo, externo: true }] : []),
     { href: "/cases", label: "Cases" },
     ...(linhaEspecial ? [{ href: "/linha-especial", label: linhaEspecial }] : []),
     { href: "/trabalhe-conosco", label: "Trabalhe conosco" },
@@ -105,7 +109,8 @@ export function Header({
 
       <header
         className={cn(
-          "fixed inset-x-0 z-50 transition-colors duration-300",
+          // troca de cor instantânea: com transição, o texto claro chegava antes do fundo sair e o menu ficava "branco no branco"
+          "fixed inset-x-0 z-50",
           transparente ? "bg-transparent text-white" : "border-b border-linha bg-white text-tinta",
         )}
         style={{ top }}
@@ -126,7 +131,7 @@ export function Header({
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
             <Link
               href="/sobre-nos"
-              className={cn("rounded-lg px-3 py-2 text-[15px] font-medium transition-opacity hover:opacity-70", ativo("/sobre-nos") && !transparente && "text-azul")}
+              className={cn("rounded-lg px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-opacity hover:opacity-70", ativo("/sobre-nos") && !transparente && "text-azul")}
             >
               Sobre nós
             </Link>
@@ -136,7 +141,7 @@ export function Header({
                   type="button"
                   onClick={() => setSolucoes((v) => !v)}
                   aria-expanded={solucoes}
-                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-medium transition-opacity hover:opacity-70"
+                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-opacity hover:opacity-70"
                 >
                   Soluções
                   <ChevronDown className={cn("size-3.5 transition-transform", solucoes && "rotate-180")} strokeWidth={2} />
@@ -171,16 +176,29 @@ export function Header({
                 )}
               </div>
             )}
-            {links.slice(1).map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={ativo(l.href) ? "page" : undefined}
-                className={cn("rounded-lg px-3 py-2 text-[15px] font-medium transition-opacity hover:opacity-70", ativo(l.href) && !transparente && "text-azul")}
-              >
-                {l.label}
-              </Link>
-            ))}
+            {links.slice(1).map((l) =>
+              l.externo ? (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-opacity hover:opacity-70"
+                >
+                  {l.label}
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} aria-hidden />
+                </a>
+              ) : (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={ativo(l.href) ? "page" : undefined}
+                  className={cn("rounded-lg px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-opacity hover:opacity-70", ativo(l.href) && !transparente && "text-azul")}
+                >
+                  {l.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -205,16 +223,30 @@ export function Header({
         {menu && (
           <div className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-white text-tinta lg:hidden" style={{ top: top + 72 }}>
             <nav className="shell flex flex-col py-6" aria-label="Menu">
-              {[{ href: "/", label: "Início" }, ...links, { href: "/painel", label: "Entrar" }].map((l, i) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="menu-item border-b border-linha py-4 text-[28px] leading-none"
-                  style={{ animationDelay: `${i * 40}ms` }}
-                >
-                  {l.label}
-                </Link>
-              ))}
+              {[{ href: "/", label: "Início" }, ...links, { href: "/painel", label: "Entrar" }].map((l, i) =>
+                "externo" in l && l.externo ? (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="menu-item flex items-center gap-2 border-b border-linha py-4 text-[28px] leading-none"
+                    style={{ animationDelay: `${i * 40}ms` }}
+                  >
+                    {l.label}
+                    <ArrowUpRight className="size-6" strokeWidth={1.6} aria-hidden />
+                  </a>
+                ) : (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="menu-item border-b border-linha py-4 text-[28px] leading-none"
+                    style={{ animationDelay: `${i * 40}ms` }}
+                  >
+                    {l.label}
+                  </Link>
+                ),
+              )}
               {segmentos.length > 0 && (
                 <>
                   <p className="mt-8 text-[13px] text-pedra uppercase">Soluções</p>

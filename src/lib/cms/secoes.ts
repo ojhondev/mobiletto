@@ -122,6 +122,17 @@ export const SECOES = {
     ],
     padrao: { texto: "Projeto 3D do seu espaço em até 3 dias — solicite o seu", link: "/fale-conosco?assunto=projeto" },
   }),
+  catalogoInterativo: def({
+    pagina: "Geral",
+    titulo: "Catálogo interativo (menu)",
+    descricao: "Link do menu que abre o catálogo interativo em outra aba. Troque o endereço sempre que renovar o catálogo.",
+    campos: [
+      { tipo: "booleano", nome: "mostrar", rotulo: "Mostrar no menu do site" },
+      { tipo: "texto", nome: "rotulo", rotulo: "Nome no menu" },
+      { tipo: "texto", nome: "link", rotulo: "Endereço do catálogo", placeholder: "https://…", ajuda: "Cole aqui o link completo do catálogo atual." },
+    ],
+    padrao: { mostrar: true, rotulo: "Catálogo Interativo", link: "https://clientes.studiolink.com.br/mobiletto/" },
+  }),
   seo: def({
     pagina: "Geral",
     titulo: "Google e compartilhamento",
@@ -470,7 +481,7 @@ export const SECOES = {
       { tipo: "texto", nome: "cargo", rotulo: "Cargo" },
       { tipo: "textarea", nome: "texto", rotulo: "Texto", linhas: 6, ajuda: "Separe os parágrafos com uma linha em branco." },
       { tipo: "textarea", nome: "citacao", rotulo: "Frase em destaque", linhas: 2 },
-      { tipo: "imagem", nome: "foto", rotulo: "Foto" },
+      { tipo: "imagens", nome: "fotos", rotulo: "Fotos (alternam a cada 2 segundos)", ajuda: "Com uma foto só, ela fica fixa." },
       { tipo: "booleano", nome: "assinatura", rotulo: "Mostrar a assinatura manuscrita do Bosco no fim do desenho" },
     ],
     padrao: {
@@ -481,14 +492,19 @@ export const SECOES = {
       texto:
         "À frente do design da Mobiletto, Bosco transforma as necessidades de cada empresa em mobiliário que funciona no dia a dia: proporção, ergonomia e acabamento pensados para o uso corporativo.\n\nCada peça começa no traço e passa pelo projeto 3D antes de chegar à fábrica — do posto de trabalho à sala do conselho.",
       citacao: "Um bom móvel corporativo começa no desenho e termina no dia a dia de quem trabalha nele.",
-      foto: "/images/marcenaria-lapis.jpg",
+      fotos: ["/images/bosco-desenhando.jpg", "/images/bosco-esboco.jpg"],
     },
   }),
   "sobre.fabrica": def({
     pagina: "Sobre nós",
     titulo: "Fábrica",
-    campos: [...ABERTURA(true), { tipo: "lista", nome: "itens", rotulo: "Capacidades", item: "item" }],
+    campos: [
+      ...ABERTURA(true),
+      { tipo: "imagens", nome: "fotos", rotulo: "Fotos que alternam a cada 2 segundos", ajuda: "Se ficar vazio, usa a imagem acima." },
+      { tipo: "lista", nome: "itens", rotulo: "Capacidades", item: "item" },
+    ],
     padrao: {
+      fotos: ["/images/fabrica-montagem.jpg", "/images/fabrica-oficina.jpg"],
       rotulo: "Fabricação própria",
       titulo: "A fábrica é o que garante o padrão.",
       texto:

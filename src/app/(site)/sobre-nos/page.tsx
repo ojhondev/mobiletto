@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Botao } from "@/components/site/Botao";
 import { AberturaPagina, ChamadaDupla, FaixaFoto, Rotulo, TituloSecao } from "@/components/site/Blocos";
 import { DesenhoMovel } from "@/components/site/DesenhoMovel";
+import { FotosAlternadas } from "@/components/site/FotosAlternadas";
 import { getSecoes, paragrafos, segmentosPublicados } from "@/lib/cms/dados";
 
 export const metadata: Metadata = {
@@ -116,11 +117,7 @@ export default async function SobreNos() {
             {des.citacao && (
               <blockquote className="mt-10 max-w-[30ch] border-l-2 border-azul pl-5 text-[24px] leading-snug text-tinta">“{des.citacao}”</blockquote>
             )}
-            {des.foto && (
-              <div className="foto mt-12 aspect-[4/5] max-w-[420px]">
-                <Image src={des.foto} alt={`${des.nome}, ${des.cargo}`} fill sizes="420px" className="object-cover" />
-              </div>
-            )}
+            <FotosAlternadas fotos={des.fotos} alt={`${des.nome}, ${des.cargo}`} sizes="420px" className="mt-12 aspect-[4/5] max-w-[420px]" />
           </div>
         </div>
       </section>
@@ -146,9 +143,12 @@ export default async function SobreNos() {
 
       <section className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="reveal">
-          <div className="foto aspect-[4/3] lg:aspect-[5/4]">
-            {fab.imagem && <Image src={fab.imagem} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />}
-          </div>
+          <FotosAlternadas
+            fotos={fab.fotos.length ? fab.fotos : [fab.imagem]}
+            alt="Equipe Mobiletto na fábrica"
+            sizes="(min-width:1024px) 50vw, 100vw"
+            className="aspect-[4/3] lg:aspect-[5/4]"
+          />
         </div>
         <div className="reveal" style={d(0.1)}>
           <Rotulo>{fab.rotulo}</Rotulo>
