@@ -27,6 +27,7 @@ export default async function Usuarios() {
                 <p className="flex flex-wrap items-center gap-2 text-[15px] font-medium">
                   {u.nome}
                   {u.id === eu.id && <Selo cor="azul">Você</Selo>}
+                  {u.protegido && <Selo cor="azul">Desenvolvedor · acesso permanente</Selo>}
                   {!u.ativo && <Selo cor="vermelho">Desativado</Selo>}
                   {u.ativo && u.trocarSenha && <Selo cor="amarelo">Senha provisória</Selo>}
                 </p>
@@ -34,7 +35,11 @@ export default async function Usuarios() {
                   {u.email} · último acesso: {dataHora(u.ultimoAcesso)}
                 </p>
               </div>
-              <AcoesUsuario id={u.id} email={u.email} ativo={u.ativo} papel={u.papel} souEu={u.id === eu.id} />
+              {u.protegido ? (
+                <p className="text-[13px] text-pedra md:max-w-[260px] md:text-right">Administrador permanente. Esta conta não pode ser alterada pelo painel.</p>
+              ) : (
+                <AcoesUsuario id={u.id} email={u.email} ativo={u.ativo} papel={u.papel} souEu={u.id === eu.id} />
+              )}
             </li>
           ))}
         </ul>

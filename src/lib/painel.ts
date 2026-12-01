@@ -97,6 +97,7 @@ export async function listarUsuarios() {
       email: schema.usuarios.email,
       papel: schema.usuarios.papel,
       ativo: schema.usuarios.ativo,
+      protegido: schema.usuarios.protegido,
       trocarSenha: schema.usuarios.trocarSenha,
       ultimoAcesso: schema.usuarios.ultimoAcesso,
     })

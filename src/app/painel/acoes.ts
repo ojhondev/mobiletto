@@ -300,10 +300,13 @@ export async function criarUsuario(_prev: EstadoUsuario, fd: FormData): Promise<
   return { senha, email };
 }
 
+const PROTEGIDA = "Esta é a conta permanente do desenvolvedor e não pode ser alterada pelo painel.";
+
 export async function redefinirSenha(id: string): Promise<{ senha?: string; erro?: string }> {
   await exigirAdmin();
   const [u] = await db.select().from(schema.usuarios).where(eq(schema.usuarios.id, id)).limit(1);
   if (!u) return { erro: "Conta não encontrada." };
+  if (u.protegido) return { erro: PROTEGIDA };
   const senha = senhaProvisoria();
   await db
     .update(schema.usuarios)
@@ -318,6 +321,7 @@ export async function alternarAtivo(id: string): Promise<Resultado> {
   if (eu.id === id) return { ok: false, erro: "Você não pode desativar a própria conta." };
   const [u] = await db.select().from(schema.usuarios).where(eq(schema.usuarios.id, id)).limit(1);
   if (!u) return { ok: false, erro: "Conta não encontrada." };
+  if (u.protegido) return { ok: false, erro: PROTEGIDA };
   if (u.ativo && u.papel === "admin") {
     const admins = await db
       .select({ id: schema.usuarios.id })
@@ -333,6 +337,9 @@ export async function alternarAtivo(id: string): Promise<Resultado> {
 export async function mudarPapel(id: string, papel: "admin" | "editor"): Promise<Resultado> {
   const eu = await exigirAdmin();
   if (eu.id === id && papel !== "admin") return { ok: false, erro: "Você não pode remover o próprio acesso de administrador." };
+  const [u] = await db.select({ protegido: schema.usuarios.protegido }).from(schema.usuarios).where(eq(schema.usuarios.id, id)).limit(1);
+  if (!u) return { ok: false, erro: "Conta não encontrada." };
+  if (u.protegido) return { ok: false, erro: PROTEGIDA };
   await db.update(schema.usuarios).set({ papel }).where(eq(schema.usuarios.id, id));
   revalidatePath("/painel/usuarios");
   return { ok: true };

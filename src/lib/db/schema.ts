@@ -18,6 +18,9 @@ export const usuarios = pgTable("usuarios", {
   /** admin: tudo, inclusive usuários · editor: conteúdo e mensagens */
   papel: text("papel").$type<"admin" | "editor">().notNull().default("editor"),
   ativo: boolean("ativo").notNull().default(true),
+  /** conta permanente (desenvolvedor): ninguém a rebaixa, desativa ou troca a senha pelo painel.
+   *  Só é marcada direto no banco — não existe opção no painel para ligar ou desligar. */
+  protegido: boolean("protegido").notNull().default(false),
   /** muda ao trocar a senha ou desativar: derruba sessões abertas */
   versaoSessao: integer("versao_sessao").notNull().default(1),
   trocarSenha: boolean("trocar_senha").notNull().default(true),
