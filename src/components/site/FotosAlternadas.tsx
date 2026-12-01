@@ -5,9 +5,13 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Fotos empilhadas que se alternam sozinhas (crossfade) a cada `intervalo` ms.
+ * Fotos empilhadas que se alternam sozinhas a cada `intervalo` ms.
+ * A nova foto surge devagar POR CIMA da anterior (que continua visível embaixo,
+ * sem "piscar" o fundo), com uma leve aproximação de câmera.
  * Pausa enquanto a aba está oculta. Com uma foto só, vira uma imagem comum.
  */
+const FADE = 1500; // ms da entrada (igual ao CSS .foto-alternada; menor que o intervalo)
+
 export function FotosAlternadas({
   fotos,
   alt,
@@ -22,15 +26,23 @@ export function FotosAlternadas({
   className?: string;
 }) {
   const lista = fotos.filter(Boolean);
-  const [atual, setAtual] = useState(0);
+  const [{ atual, anterior }, setEstado] = useState({ atual: 0, anterior: -1 });
 
   useEffect(() => {
     if (lista.length < 2) return;
     const t = setInterval(() => {
-      if (!document.hidden) setAtual((i) => (i + 1) % lista.length);
+      if (!document.hidden) setEstado((e) => ({ atual: (e.atual + 1) % lista.length, anterior: e.atual }));
     }, intervalo);
     return () => clearInterval(t);
   }, [lista.length, intervalo]);
+
+  // terminada a entrada, a foto de baixo volta a ficar oculta (sem transição, invisível
+  // por estar coberta) — assim ela pode surgir com o mesmo efeito na próxima vez
+  useEffect(() => {
+    if (anterior < 0) return;
+    const t = setTimeout(() => setEstado((e) => ({ ...e, anterior: -1 })), FADE + 100);
+    return () => clearTimeout(t);
+  }, [anterior]);
 
   if (!lista.length) return null;
   return (
@@ -44,7 +56,8 @@ export function FotosAlternadas({
           fill
           sizes={sizes}
           priority={false}
-          className={cn("object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none", i === atual ? "opacity-100" : "opacity-0")}
+          data-estado={i === atual ? "atual" : i === anterior ? "anterior" : undefined}
+          className="foto-alternada object-cover"
         />
       ))}
     </div>

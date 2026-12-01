@@ -653,3 +653,30 @@ select.campo {
     animation: none;
   }
 }
+
+/* fotos que se alternam (FotosAlternadas): a nova surge devagar por cima da anterior,
+   com leve aproximação. Seletores mais fortes que os da revelação de .foto img. */
+.foto img.foto-alternada {
+  z-index: 0;
+  opacity: 0;
+  scale: 1.06;
+  transition: none;
+}
+.foto img.foto-alternada[data-estado="anterior"] {
+  z-index: 1;
+  opacity: 1;
+  scale: 1;
+}
+.foto img.foto-alternada[data-estado="atual"] {
+  z-index: 2;
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 1.9s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto img.foto-alternada[data-estado="atual"] {
+    transition: opacity 0.6s ease;
+  }
+}
